@@ -31,6 +31,23 @@ export default function DownloadsPage() {
 
         <InstallAppButton variant="card" className="mb-20" />
 
+        {/* Log Smith — the Windows logger. QSOs logged in it show on every linked site. */}
+        <div className="panel mb-20" style={{ padding: 24 }}>
+          <h2 style={{ marginTop: 0 }}>Log Smith for Windows</h2>
+          <p className="section-sub">
+            Desktop logger with DX cluster, propagation and map. Log a QSO once and it shows on QSO Dates, QRZ.info,
+            theDXflow and eQSL.info — every site you link in Log Smith → Linked Accounts.
+          </p>
+          <a
+            href={`${(process.env.NEXT_PUBLIC_EQSL_URL || "https://www.eqsl.info").replace(/\/+$/, "")}/logsmith`}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-primary"
+          >
+            Download Log Smith
+          </a>
+        </div>
+
         <div className="panel" style={{ padding: 24 }}>
           <div className="grid2">
             <label className="field">
