@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import BrandMark from "@/components/BrandMark";
 import { useAuth } from "@/hooks/useAuth";
+import { DesktopDownloads } from "@/components/DesktopDownloads";
 
 type NavItem = {
   href: string;
@@ -38,7 +39,10 @@ export function DashboardNav() {
             <BrandMark link={false} size="nav" />
             <small className="no-cap brand-sub">Profile</small>
           </Link>
-          <Link href="/" className="btn btn-ghost btn-sm">← Calendar</Link>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+            <DesktopDownloads className="btn btn-ghost btn-sm" />
+            <Link href="/" className="btn btn-ghost btn-sm">← Calendar</Link>
+          </span>
         </div>
       </header>
       <div className="dashboard-shell">
@@ -61,7 +65,10 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
             <BrandMark link={false} size="nav" />
             <small className="no-cap brand-sub">Profile</small>
           </Link>
-          <Link href="/" className="btn btn-ghost btn-sm">← Calendar</Link>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+            <DesktopDownloads className="btn btn-ghost btn-sm" />
+            <Link href="/" className="btn btn-ghost btn-sm">← Calendar</Link>
+          </span>
         </div>
       </header>
       <div className="dashboard-shell">

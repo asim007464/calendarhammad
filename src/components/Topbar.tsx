@@ -8,6 +8,7 @@ import BrandMark from "@/components/BrandMark";
 import InstallAppButton from "@/components/InstallAppButton";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/lib/supabase";
+import { DesktopDownloads } from "@/components/DesktopDownloads";
 
 interface TopbarProps {
   onAddActivity?: () => void;
@@ -107,6 +108,7 @@ export function Topbar({ onAddActivity, onLoginRequired }: TopbarProps) {
           </nav>
 
           <div className="topbar-actions desktop-only">
+            <DesktopDownloads className="btn btn-ghost btn-sm" />
             <InstallAppButton />
             <Link href="/contact" className="btn btn-ghost btn-sm">Contact</Link>
             {isLoggedIn && (
@@ -171,6 +173,7 @@ export function Topbar({ onAddActivity, onLoginRequired }: TopbarProps) {
               <Link href="/downloads" className="nav-link" onClick={closeMenu}>Downloads</Link>
             </nav>
             <div className="mobile-drawer-actions">
+              <DesktopDownloads className="btn btn-ghost btn-sm" />
               <InstallAppButton variant="card" />
               <Link href="/contact" className="btn btn-ghost btn-sm" onClick={closeMenu}>Contact</Link>
               {isLoggedIn ? (
