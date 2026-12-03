@@ -2,14 +2,17 @@
 /* eslint-disable @next/next/no-img-element */
 import { Download, MonitorDown } from "lucide-react";
 
-/** Public folder with the Windows installers (GitHub release of asim007464/downloads). */
+/** Installers are served by this website from public/downloads. */
+/** Log Smith is hosted on eQSL (its home site). */
+const LOGSMITH_HOST = "https://www.eqsl.info/downloads";
+
 export const DOWNLOADS_BASE = (
-  process.env.NEXT_PUBLIC_DOWNLOADS_BASE || "https://github.com/asim007464/downloads/releases/latest/download"
+  process.env.NEXT_PUBLIC_DOWNLOADS_BASE || "/downloads"
 ).replace(/\/+$/, "");
 /** This website's desktop app for Windows. */
 export const SITE_APP_URL = `${DOWNLOADS_BASE}/QSODates-Setup.exe`;
 /** Log Smith, the Windows logger. */
-export const LOGSMITH_URL = `${DOWNLOADS_BASE}/LogSmith-Setup.exe`;
+export const LOGSMITH_URL = `${LOGSMITH_HOST}/LogSmith-Setup.exe`;
 
 /** The LOG SMITH logo on a white chip (the blue logo needs a light background). */
 export function LogSmithLogo({ height = 14 }: { height?: number }) {
